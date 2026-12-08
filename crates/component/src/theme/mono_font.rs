@@ -17,7 +17,8 @@ use gpui_base::TypographyTokens;
 use std::sync::OnceLock;
 
 /// Monospace families tried, in order, when the platform default is missing.
-const MONO_FONT_ALTERNATES: &[&str] = if cfg!(target_os = "macos") {
+const MONO_FONT_ALTERNATES: &[&str] = if cfg!(any(target_os = "macos", target_os = "ios")) {
+    // (iOS has no Monaco; Courier New is on both.)
     &["Monaco", "Courier New"]
 } else if cfg!(target_os = "windows") {
     &["Cascadia Mono", "Courier New"]
