@@ -188,6 +188,7 @@ pub struct Theme {
     /// - macOS: `Menlo`
     /// - Windows: `Consolas`
     /// - Linux: `DejaVu Sans Mono`
+    /// - Android: `Droid Sans Mono`
     ///
     /// When that default is not installed, [`Theme::change`] swaps it for the
     /// first installed alternative (`Monaco`, `Cascadia Mono`, `Noto Sans Mono`
