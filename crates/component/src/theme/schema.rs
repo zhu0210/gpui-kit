@@ -55,6 +55,7 @@ pub struct ThemeConfig {
     /// - macOS: `Menlo`
     /// - Windows: `Consolas`
     /// - Linux: `DejaVu Sans Mono`
+    /// - Android: `Droid Sans Mono`
     ///
     /// The default falls back to an installed monospace font, then to
     /// `.SystemUIFont`, when the machine lacks it. A family named here is used

@@ -22,6 +22,8 @@ const MONO_FONT_ALTERNATES: &[&str] = if cfg!(any(target_os = "macos", target_os
     &["Monaco", "Courier New"]
 } else if cfg!(target_os = "windows") {
     &["Cascadia Mono", "Courier New"]
+} else if cfg!(target_os = "android") {
+    &["Roboto Mono", "Cutive Mono"]
 } else {
     &["Noto Sans Mono", "Liberation Mono", "Ubuntu Mono"]
 };

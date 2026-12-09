@@ -232,6 +232,9 @@ fn default_mono_font_family() -> SharedString {
         "Menlo".into()
     } else if cfg!(target_os = "windows") {
         "Consolas".into()
+    } else if cfg!(target_os = "android") {
+        // Android has none of the Linux families; Droid Sans Mono ships in /system/fonts.
+        "Droid Sans Mono".into()
     } else {
         "DejaVu Sans Mono".into()
     }
