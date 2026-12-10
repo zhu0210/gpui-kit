@@ -452,7 +452,7 @@ mod tests {
 
     /// Leaving the window from the popover's part beyond it closes the
     /// popover, though the pointer was last on the popover.
-    #[cfg(feature = "gpui-fast")]
+    #[cfg(feature = "fast-api")]
     #[gpui::test]
     fn the_hover_popover_closes_when_the_pointer_leaves_its_part_beyond_the_window(
         cx: &mut TestAppContext,
@@ -485,7 +485,7 @@ mod tests {
     /// window where the platform can show it there: in a short window it opens
     /// at its full height past the window's edge instead of being cut to the
     /// room left in the window.
-    #[cfg(feature = "gpui-fast")]
+    #[cfg(feature = "fast-api")]
     #[gpui::test]
     fn the_hover_popover_extends_past_its_window_where_it_may(cx: &mut TestAppContext) {
         let (state, mut cx) = hover(cx, 80.);

@@ -1035,8 +1035,8 @@ mod tests {
         let select = select_slot.take();
         let state = select.unwrap();
         let cx = &mut gpui::VisualTestContext::from_window(window.into(), cx);
-        let bottom_limit = if cfg!(feature = "gpui-fast") {
-            #[cfg(feature = "gpui-fast")]
+        let bottom_limit = if cfg!(feature = "fast-api") {
+            #[cfg(feature = "fast-api")]
             cx.update(|window, _| {
                 window.simulate_popup_room(Some(Bounds::new(
                     point(px(-200.), px(-100.)),
@@ -1069,19 +1069,19 @@ mod tests {
         );
     }
 
-    #[cfg(not(feature = "gpui-fast"))]
+    #[cfg(not(feature = "fast-api"))]
     type PaintProbe = std::rc::Rc<
         std::cell::RefCell<Vec<(gpui::Bounds<gpui::Pixels>, gpui::Bounds<gpui::Pixels>)>>,
     >;
 
-    #[cfg(not(feature = "gpui-fast"))]
+    #[cfg(not(feature = "fast-api"))]
     #[derive(Clone)]
     struct PaintedItem {
         title: gpui::SharedString,
         probe: PaintProbe,
     }
 
-    #[cfg(not(feature = "gpui-fast"))]
+    #[cfg(not(feature = "fast-api"))]
     impl crate::searchable_list::SearchableListItem for PaintedItem {
         type Value = gpui::SharedString;
 
@@ -1112,13 +1112,13 @@ mod tests {
         }
     }
 
-    #[cfg(not(feature = "gpui-fast"))]
+    #[cfg(not(feature = "fast-api"))]
     struct PaintedSelect {
         state: gpui::Entity<SelectState<SearchableVec<PaintedItem>>>,
         at_bottom: bool,
     }
 
-    #[cfg(not(feature = "gpui-fast"))]
+    #[cfg(not(feature = "fast-api"))]
     impl gpui::Render for PaintedSelect {
         fn render(
             &mut self,
@@ -1137,7 +1137,7 @@ mod tests {
         }
     }
 
-    #[cfg(not(feature = "gpui-fast"))]
+    #[cfg(not(feature = "fast-api"))]
     #[gpui::test]
     fn the_popup_clips_the_virtual_list_overdraw(cx: &mut TestAppContext) {
         use std::{cell::RefCell, rc::Rc};
@@ -1464,7 +1464,7 @@ mod tests {
     }
 
     /// A page holding a select under retained views.
-    #[cfg(feature = "gpui-fast")]
+    #[cfg(feature = "fast-api")]
     mod retained {
         use std::{cell::Cell, rc::Rc};
 

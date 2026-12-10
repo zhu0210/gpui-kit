@@ -929,7 +929,7 @@ mod tests {
 
     /// Shown beyond the window, the calendar closes on a press the window
     /// cannot see: on its title bar, on another app, on the desktop.
-    #[cfg(feature = "gpui-fast")]
+    #[cfg(feature = "fast-api")]
     #[gpui::test]
     fn the_calendar_closes_on_a_press_the_window_cannot_see(cx: &mut gpui::TestAppContext) {
         cx.update(crate::init);

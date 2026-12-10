@@ -2045,7 +2045,7 @@ mod tests {
             }
         }
 
-        let window_width = if cfg!(feature = "gpui-fast") {
+        let window_width = if cfg!(feature = "fast-api") {
             400.
         } else {
             room_right
@@ -2077,7 +2077,7 @@ mod tests {
         let window = cx.foreground_executor().block_test(window).unwrap();
         let menu = window.read_with(cx, |host, _| host.menu.clone()).unwrap();
         let cx = gpui::VisualTestContext::from_window(window.into(), cx).into_mut();
-        #[cfg(feature = "gpui-fast")]
+        #[cfg(feature = "fast-api")]
         cx.update(|window, _| {
             window.simulate_popup_room(Some(Bounds::from_corners(
                 point(px(0.), px(-500.)),

@@ -179,7 +179,7 @@ mod tests {
     /// build.
     #[cfg(all(
         any(target_os = "macos", target_os = "linux", target_os = "windows"),
-        not(feature = "gpui-fast")
+        not(feature = "fast-api")
     ))]
     #[test]
     fn real_families_answer_through_their_resolutions() {

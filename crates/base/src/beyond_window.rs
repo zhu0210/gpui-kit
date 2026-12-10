@@ -14,12 +14,12 @@ pub(crate) trait ExtendBeyondWindow {
 }
 
 impl ExtendBeyondWindow for Deferred {
-    #[cfg(feature = "gpui-fast")]
+    #[cfg(feature = "fast-api")]
     fn extend_beyond_window(self) -> Self {
         self.beyond_window()
     }
 
-    #[cfg(not(feature = "gpui-fast"))]
+    #[cfg(not(feature = "fast-api"))]
     fn extend_beyond_window(self) -> Self {
         self
     }
@@ -27,14 +27,14 @@ impl ExtendBeyondWindow for Deferred {
 
 /// While a layer shown beyond its window prepaints: the area it may be placed
 /// in, in window coordinates. `None` for a layer in the window.
-#[cfg(feature = "gpui-fast")]
+#[cfg(feature = "fast-api")]
 pub(crate) fn beyond_window_area(window: &Window) -> Option<Bounds<Pixels>> {
     window.beyond_window_area()
 }
 
 /// While a layer shown beyond its window prepaints: the area it may be placed
 /// in, in window coordinates. `None` for a layer in the window.
-#[cfg(not(feature = "gpui-fast"))]
+#[cfg(not(feature = "fast-api"))]
 pub(crate) fn beyond_window_area(_: &Window) -> Option<Bounds<Pixels>> {
     None
 }

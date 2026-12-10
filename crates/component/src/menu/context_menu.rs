@@ -243,7 +243,7 @@ struct DeferredMenu {
 }
 
 impl DeferredMenu {
-    #[cfg(not(feature = "gpui-fast"))]
+    #[cfg(not(feature = "fast-api"))]
     fn build_menu(&self, window: &mut Window) -> AnyElement {
         deferred(anchored().child(self.scroll_blocker(window).child(self.menu())))
             .with_priority(gpui_base::POPUP_PRIORITY)
@@ -252,7 +252,7 @@ impl DeferredMenu {
 
     /// The menu is shown beyond the window, in a layer of its own; the scroll
     /// blocker stays over the window in another.
-    #[cfg(feature = "gpui-fast")]
+    #[cfg(feature = "fast-api")]
     fn build_menu(&self, window: &mut Window) -> AnyElement {
         div()
             .child(

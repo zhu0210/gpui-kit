@@ -29,7 +29,10 @@ default = ["gpui-pre"]
 # The default engine, Zed's GPUI through the `gpui-pre` crates. Turn default
 # features off and enable `gpui-fast` instead to build without it.
 gpui-pre = ["dep:gpui"]
-gpui-fast = ["dep:gpui-fast"]
+# gpui-fast's API, whichever package GPUI comes from: an application can patch the
+# `gpui-pre*` packages to gpui-fast's `compat/` crates and turn on only this (cirrus).
+fast-api = []
+gpui-fast = ["dep:gpui-fast", "fast-api"]
 decimal = ["dep:rust_decimal"]
 test-support = ["gpui?/test-support", "gpui-fast?/test-support", "dep:image"]
 inspector = ["gpui_macros/inspector", "gpui?/inspector", "gpui-fast?/inspector"]

@@ -502,7 +502,7 @@ struct RetainedLayout {
 /// measurement over only to a node keyed by the element tree, never to one
 /// laid out during prepaint, where `uniform_list` lays out the items it
 /// paints; it still relies on this hand-over across frames.
-const HAND_OVER_SHAPED_TEXT: bool = cfg!(feature = "gpui-fast");
+const HAND_OVER_SHAPED_TEXT: bool = cfg!(feature = "fast-api");
 
 thread_local! {
     static RETAINED_LAYOUTS: RefCell<HashMap<usize, RetainedLayout>> = RefCell::new(HashMap::new());
